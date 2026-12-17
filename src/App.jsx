@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { flavors } from "./data";
-import IceCream from "./components/IceCream";
-import { Ingredient } from "./components/Ingredients";
 import Logo from "./components/Logo";
 
 const AUTOPLAY_MS = 6500;
@@ -37,6 +35,13 @@ export default function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [index, go]);
+
+  useEffect(() => {
+    flavors.forEach((f) => {
+      const img = new Image();
+      img.src = import.meta.env.BASE_URL + f.image;
+    });
+  }, []);
 
   const [c1, c2, c3] = flavor.bg;
 
@@ -121,39 +126,6 @@ export default function App() {
 
         <div className="visual">
           <div className="halo" aria-hidden="true" />
-          <AnimatePresence mode="popLayout" custom={dir}>
-            <motion.div
-              key={flavor.key + "-floats"}
-              className="floats"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              {flavor.floating.map((f, i) => (
-                <motion.div
-                  key={i}
-                  className="float"
-                  style={{ left: `${f.x}%`, top: `${f.y}%`, width: f.size, height: f.size, filter: f.blur ? `blur(${f.blur}px)` : undefined }}
-                  initial={{ scale: 0.2, rotate: f.rot - 90, opacity: 0 }}
-                  animate={{
-                    scale: 1,
-                    rotate: [f.rot, f.rot + 8, f.rot],
-                    y: [0, -14, 0],
-                    opacity: 1,
-                  }}
-                  transition={{
-                    scale: { duration: 0.9, delay: 0.15 + i * 0.06, ease },
-                    opacity: { duration: 0.5, delay: 0.15 + i * 0.06 },
-                    rotate: { duration: 5 + i, repeat: Infinity, ease: "easeInOut" },
-                    y: { duration: 3.5 + i * 0.5, repeat: Infinity, ease: "easeInOut" },
-                  }}
-                >
-                  <Ingredient type={f.type} color={f.color} />
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
 
           <AnimatePresence mode="popLayout" custom={dir}>
             <motion.div
@@ -175,7 +147,7 @@ export default function App() {
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               >
-                <IceCream flavor={flavor} />
+                <img src={import.meta.env.BASE_URL + flavor.image} alt={`Cucurucho de helado sabor ${flavor.name}`} draggable="false" />
               </motion.div>
             </motion.div>
           </AnimatePresence>
@@ -192,7 +164,7 @@ export default function App() {
           {flavors.map((f, i) => (
             <li key={f.key}>
               <button className={i === index ? "active" : ""} onClick={() => go(i)} aria-label={f.name}>
-                <span className="dot" style={{ background: `linear-gradient(135deg, ${f.product.scoops[1][1]}, ${f.product.scoops[0][2]})` }} />
+                <span className="dot" style={{ background: f.bg[1] }}><img src={import.meta.env.BASE_URL + f.thumb} alt="" /></span>
                 <span className="pname">{f.name}</span>
                 {i === index && (
                   <span className="bar">

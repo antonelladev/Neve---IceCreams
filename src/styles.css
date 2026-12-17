@@ -130,14 +130,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   animation: spin 40s linear infinite;
 }
 @keyframes spin { to { rotate: 360deg; } }
-.floats { position: absolute; inset: 0; }
-.float { position: absolute; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); }
 .product {
-  position: absolute; left: 50%; top: 50%; width: min(30vw, 400px); aspect-ratio: 400 / 570;
-  margin-left: calc(min(30vw, 400px) / -2); margin-top: calc(min(30vw, 400px) * 570 / 400 / -2);
-  z-index: 3;
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
 }
-.bob { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+.bob { height: 96%; display: flex; align-items: center; justify-content: center; }
+.bob img {
+  height: 100%; width: auto; max-width: min(46vw, 620px); object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)) saturate(1.06);
+  user-select: none;
+}
 .shadow {
   position: absolute; left: 50%; bottom: 2%; width: 180px; height: 26px; translate: -50% 0;
   background: radial-gradient(ellipse, rgba(0,0,0,.35), transparent 70%); z-index: 1;
@@ -165,7 +168,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .picker button:hover { opacity: 1; }
 .picker button.active { opacity: 1; background: rgba(255,255,255,.22); }
-.dot { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), 0 0 0 2px rgba(255,255,255,.6); }
+.dot { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 2px rgba(255,255,255,.6); flex-shrink: 0; }
+.dot img { width: 135%; height: 135%; object-fit: cover; object-position: 50% 18%; }
 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); }
 .fill { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; animation: grow linear forwards; }
 .fill.paused { animation: none; transform: scaleX(0); }
@@ -187,9 +191,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .btn-pill { padding: 11px 18px; font-size: 14px; }
   .stage { grid-template-columns: 1fr; padding-top: 0; }
   .visual { order: -1; height: 54vh; min-height: 380px; }
-  .product { width: min(56vw, 300px); margin-left: calc(min(56vw, 300px) / -2); margin-top: calc(min(56vw, 300px) * 570 / 400 / -2); }
+  .bob img { max-width: 88vw; }
   .halo { width: min(80vw, 440px); }
-  .float { scale: .65; }
   .copy { text-align: center; margin: 0 auto 10px; }
   .badges, .cta { justify-content: center; }
   .desc { margin-inline: auto; }
