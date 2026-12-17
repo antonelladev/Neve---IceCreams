@@ -29,3 +29,10 @@ npm run dev
 - Autoplay con barra de progreso (se pausa al pasar el mouse)
 - Navegación con flechas del teclado
 - Diseño adaptado a celular
+
+## Autora
+Diseñado y desarrollado por **Linda Antonella** · [@antonelladev](https://github.com/antonelladev)
+
+## Licencia
+© 2026 Linda Antonella. **Todos los derechos reservados.**
+El código, el diseño, la marca "Nevé", los textos y las imágenes no pueden copiarse, modificarse, redistribuirse ni usarse comercialmente sin autorización por escrito. Ver [LICENSE](LICENSE).
