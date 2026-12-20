@@ -1,7 +1,7 @@
 
 # Nevé · Heladería artesanal
 
-Landing page para una heladería ficticia: un carrusel de sabores con fotos de cada helado y un fondo que cambia de color con cada sabor.
+Landing page para una heladería:
 
 **Demo:** https://antonelladev.github.io/icecream/
 
